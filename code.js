@@ -83,7 +83,7 @@ function applyRegistrationStatus(isOpen){
   const homeNotice=$("#homeRegistrationClosed");
   if(homeNotice)homeNotice.hidden=isOpen;
 }
-async function loadPublicDinnerDetails(){try{const r=await api("publicSettings");if(!r.settings)return;const date=$("#dinnerDate"),time=$("#dinnerTime");if(date)date.textContent=formatDinnerDate(r.settings.eventDate);if(time)time.textContent=formatDinnerTime(r.settings.eventTime);if(typeof r.settings.open==="boolean")applyRegistrationStatus(r.settings.open);}catch(e){console.warn("Could not load current dinner date/time or registration status:",e.message)}}
+async function loadPublicDinnerDetails(){try{const r=await api("publicSettings");if(r.settings){const date=$("#dinnerDate"),time=$("#dinnerTime");if(date)date.textContent=formatDinnerDate(r.settings.eventDate);if(time)time.textContent=formatDinnerTime(r.settings.eventTime);}}catch(e){console.warn("Could not load current dinner date/time:",e.message)}finally{applyRegistrationStatus(false);}}
 async function loadGuests(){const list=$("#officialGuestList");list.innerHTML="<li>Loading...</li>";try{const r=await api("publicGuestList");window.approvedNames=r.names||[];renderGuests()}catch(e){list.innerHTML="<li>Guest list is temporarily unavailable.</li>";$("#guestTotal").textContent="";}}
 function renderGuests(){const q=$("#guestSearch").value.toLowerCase();const names=(window.approvedNames||[]).filter(n=>n.toLowerCase().includes(q));$("#officialGuestList").innerHTML=names.length?names.map(n=>`<li>${escapeHtml(n)}</li>`).join(""):"<li>No approved guests found.</li>";$("#guestTotal").textContent=`${names.length} guest name(s)`}
 $("#guestSearch").addEventListener("input",renderGuests);
