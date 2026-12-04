@@ -222,3 +222,24 @@ opacity:.78;mix-blend-mode:screen;animation:discoPulse 2.8s steps(2,end) infinit
 @media(prefers-reduced-motion:reduce){
   #guests .guest-list li{animation:none!important;background-position:50% 50%}
 }
+
+/* Public registration-closed notice; does not alter the existing admin, ticket or guest-list layouts */
+.registration-closed{
+  max-width:850px;
+  margin:0 auto 22px;
+  padding:24px 22px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:9px;
+  text-align:center;
+  color:#fff8eb;
+  background:linear-gradient(135deg,#512b35,#7d293c 55%,#9b6846);
+  border:1px solid rgba(214,173,98,.75);
+  border-radius:14px;
+  box-shadow:0 12px 30px rgba(70,28,39,.18);
+}
+.registration-closed[hidden]{display:none!important}
+.registration-closed strong{font-size:clamp(20px,4vw,27px);letter-spacing:2px;color:#f2d99f}
+.registration-closed span{font-size:14px;line-height:1.7}
+#registrationForm :disabled{opacity:.58;cursor:not-allowed}
